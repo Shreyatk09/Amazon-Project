@@ -1,9 +1,9 @@
-import {cart, addToCart} from '../data/cart.js';
+import {getCart, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 
 let productsHTML = '';
-
+const cart=getCart();
 products.forEach((product) => {
   productsHTML += `
     <div class="product-container">
@@ -19,7 +19,7 @@ products.forEach((product) => {
         <img class="product-rating-stars"
           src="${product.getStarUrl()}">
         <div class="product-rating-count link-primary">
-          ${product.rating.count}
+         ${product.rating?.count ?? 0}
         </div>
       </div>
 
@@ -29,9 +29,20 @@ products.forEach((product) => {
 
       <div class="product-quantity-container">
         <select>
-          ${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('')}
+         <option selected value="1">1</option>
+         <option value="2">2</option>
+         <option value="3">3</option>
+         <option value="4">4</option>
+         <option value="5">5</option>
+         <option value="6">6</option>
+         <option value="7">7</option>
+         <option value="8">8</option>
+         <option value="9">9</option>
+         <option value="10">10</option>
         </select>
       </div>
+
+      ${product.extraInfoHTML()}
 
       <div class="product-spacer"></div>
 
@@ -48,7 +59,7 @@ products.forEach((product) => {
 });
 
 
-document.querySelector('.products-grid').innerHTML = productsHTML;
+document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 function updateCartQuantity(){
     let cartQuantity=0;
